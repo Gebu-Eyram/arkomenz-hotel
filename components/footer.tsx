@@ -3,10 +3,7 @@ import { Facebook, Instagram, Linkedin, Twitter } from "lucide-react";
 
 const Footer = () => {
   return (
-    <footer
-      id="contact"
-      className="scroll-mt-32 p-4 font-sans sm:scroll-mt-40"
-    >
+    <footer id="contact" className="scroll-mt-32 p-4 font-sans sm:scroll-mt-40">
       <div className="bg-emerald-800 rounded-4xl">
         <div className="mx-auto  flex max-w-7xl flex-col gap-10 px-6 py-16 sm:px-10">
           <div className="grid gap-4 text-emerald-100/85 sm:grid-cols-2 lg:grid-cols-3">
