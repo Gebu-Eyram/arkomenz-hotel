@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
 
@@ -8,15 +9,29 @@ import { cn } from "@/lib/utils";
 import Image from "next/image";
 
 const navigation = [
-  { label: "Home", href: "#home", isActive: true },
-  { label: "Facilities", href: "#facilities" },
-  { label: "Rooms", href: "#rooms" },
-  { label: "Testimonials", href: "#testimonials" },
-  { label: "Contact", href: "#contact" },
+  {
+    label: "Home",
+    href: "/",
+    match: (pathname: string) => pathname === "/",
+  },
+  //   { label: "Facilities", href: "/#facilities" },
+  { label: "Rooms", href: "/#rooms" },
+  { label: "Testimonials", href: "/#testimonials" },
+  {
+    label: "Gallery",
+    href: "/gallery",
+    match: (pathname: string) => pathname.startsWith("/gallery"),
+  },
+  {
+    label: "Contact",
+    href: "/contact",
+    match: (pathname: string) => pathname.startsWith("/contact"),
+  },
 ];
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   const toggleMenu = () => setIsMenuOpen((previous) => !previous);
   const closeMenu = () => setIsMenuOpen(false);
@@ -42,27 +57,31 @@ const Header = () => {
             </Link>
 
             <nav className="hidden flex-1 items-center justify-center gap-1 text-sm font-medium text-slate-600 md:flex">
-              {navigation.map((item) => (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  aria-current={item.isActive ? "page" : undefined}
-                  className={cn(
-                    "rounded-full px-4 py-2 transition",
-                    item.isActive
-                      ? "bg-emerald-600 text-white shadow-sm"
-                      : "hover:bg-emerald-50 hover:text-emerald-700"
-                  )}
-                >
-                  {item.label}
-                </Link>
-              ))}
+              {navigation.map((item) => {
+                const isActive = item.match?.(pathname) ?? false;
+
+                return (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    aria-current={isActive ? "page" : undefined}
+                    className={cn(
+                      "rounded-full px-4 py-2 transition",
+                      isActive
+                        ? "bg-emerald-600 text-white shadow-sm"
+                        : "hover:bg-emerald-50 hover:text-emerald-700"
+                    )}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
             </nav>
 
             <div className="ml-auto flex items-center gap-2">
               <a
-                href="#contact"
-                className="hidden py-3 items-center justify-center rounded-full bg-emerald-700 px-6 text-sm  text-white transition hover:bg-emerald-800 md:inline-flex"
+                href="tel:+233506205363"
+                className="hidden items-center justify-center rounded-full bg-emerald-700 px-6 py-3 text-sm  text-white transition hover:bg-emerald-800 md:inline-flex"
               >
                 Book a Stay
               </a>
@@ -89,25 +108,29 @@ const Header = () => {
               className="mt-4 space-y-4 border-t border-emerald-900/10 pt-4 md:hidden"
             >
               <nav className="flex flex-col gap-2 text-sm font-medium text-slate-600">
-                {navigation.map((item) => (
-                  <Link
-                    key={item.label}
-                    href={item.href}
-                    onClick={closeMenu}
-                    aria-current={item.isActive ? "page" : undefined}
-                    className={cn(
-                      "rounded-full px-4 py-2 transition",
-                      item.isActive
-                        ? "bg-emerald-600 text-white"
-                        : "hover:bg-emerald-50 hover:text-emerald-700"
-                    )}
-                  >
-                    {item.label}
-                  </Link>
-                ))}
+                {navigation.map((item) => {
+                  const isActive = item.match?.(pathname) ?? false;
+
+                  return (
+                    <Link
+                      key={item.label}
+                      href={item.href}
+                      onClick={closeMenu}
+                      aria-current={isActive ? "page" : undefined}
+                      className={cn(
+                        "rounded-full px-4 py-2 transition",
+                        isActive
+                          ? "bg-emerald-600 text-white"
+                          : "hover:bg-emerald-50 hover:text-emerald-700"
+                      )}
+                    >
+                      {item.label}
+                    </Link>
+                  );
+                })}
               </nav>
               <a
-                href="#contact"
+                href="tel:+233506205363"
                 onClick={closeMenu}
                 className="inline-flex h-11 w-full items-center justify-center rounded-full bg-emerald-700 px-6 text-sm font-semibold text-white transition hover:bg-emerald-800"
               >

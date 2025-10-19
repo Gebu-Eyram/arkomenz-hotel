@@ -1,4 +1,5 @@
 import type { ComponentType, SVGProps } from "react";
+import Link from "next/link";
 import { Facebook, Instagram, Linkedin, Twitter } from "lucide-react";
 
 const Footer = () => {
@@ -8,39 +9,48 @@ const Footer = () => {
         <div className="mx-auto  flex max-w-7xl flex-col gap-10 px-6 py-16 sm:px-10">
           <div className="grid gap-4 text-emerald-100/85 sm:grid-cols-2 lg:grid-cols-3">
             <div className="space-y-3">
-              <h5 className="text-xs uppercase tracking-[0.3em] text-emerald-200/70">
+              <h5 className=" uppercase tracking-[0.3em] text-emerald-200/70">
                 Site Map
               </h5>
               <nav>
-                <ul className="space-y-2 text-sm font-medium">
+                <ul className="space-y-2  font-medium">
                   <li>
-                    <a className="transition hover:text-white" href="#home">
+                    <Link className="transition hover:text-white" href="/">
                       Home
-                    </a>
+                    </Link>
                   </li>
                   <li>
-                    <a className="transition hover:text-white" href="#rooms">
+                    <Link
+                      className="transition hover:text-white"
+                      href="/#rooms"
+                    >
                       Rooms
-                    </a>
+                    </Link>
                   </li>
                   <li>
-                    <a className="transition hover:text-white" href="#contact">
+                    <Link
+                      className="transition hover:text-white"
+                      href="/#contact"
+                    >
                       Contact
-                    </a>
+                    </Link>
                   </li>
                   <li>
-                    <a className="transition hover:text-white" href="#gallery">
+                    <Link
+                      className="transition hover:text-white"
+                      href="/gallery"
+                    >
                       Gallery
-                    </a>
+                    </Link>
                   </li>
                 </ul>
               </nav>
             </div>
             <div className="space-y-3">
-              <h5 className="text-xs uppercase tracking-[0.3em] text-emerald-200/70">
+              <h5 className=" uppercase tracking-[0.3em] text-emerald-200/70">
                 Company Details
               </h5>
-              <address className="space-y-2 text-sm not-italic">
+              <address className="space-y-2  not-italic">
                 <p>
                   AK-379-9139, Gyinyase, Arkoh-Mensah Avenue opposite Kumasi
                   High School., Kumasi, Ashanti
@@ -68,7 +78,7 @@ const Footer = () => {
               </address>
             </div>
             <div className="space-y-4">
-              <h5 className="text-xs uppercase tracking-[0.3em] text-emerald-200/70">
+              <h5 className=" uppercase tracking-[0.3em] text-emerald-200/70">
                 Follow Us
               </h5>
               <div className="flex gap-3">
@@ -79,13 +89,12 @@ const Footer = () => {
               </div>
             </div>
           </div>
-          '
           <div className="relative rounded-3xl   pb-14">
             <p className="absolute -bottom-6 left-10 text-6xl font-black tracking-tight text-emerald-300/20 sm:-bottom-8 sm:text-7xl md:-bottom-10 md:text-8xl">
               Arkomenz&trade;
             </p>
             <div className="flex flex-col gap-4">
-              <h4 className="text-sm uppercase tracking-[0.35em] text-emerald-200/80">
+              <h4 className=" uppercase tracking-[0.35em] text-emerald-200/80">
                 Thanks For Visiting
               </h4>
               <p className="max-w-lg text-lg text-emerald-100/90">
@@ -94,7 +103,7 @@ const Footer = () => {
               </p>
               <button
                 type="button"
-                className="w-fit rounded-full bg-white px-6 py-3 text-sm font-semibold text-emerald-800 transition hover:bg-emerald-100"
+                className="w-fit rounded-full bg-white px-6 py-3  font-semibold text-emerald-800 transition hover:bg-emerald-100"
               >
                 Subscribe Now
               </button>
