@@ -36,7 +36,7 @@ const Contact = () => {
             Contact
           </p>
           <h1 className="text-4xl font-medium leading-tight text-balance text-slate-900 lg:text-5xl ">
-            Let's plan your next stay in Kumasi together
+            Let&apos;s plan your next stay in Kumasi together
           </h1>
           <p className=" text-slate-600 lg:text-lg">
             Share your plans with us and our hospitality team will curate a
